@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reismagazine Delrue</title>
+  <link rel="icon" href="images/icoon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="contact.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="images/icoon.jpg" alt="Reismagazine Delrue logo" class="logo-img">
+    <div class="logo-text">REISMAGAZINE DELRUE</div>
+  </div>
+  <nav>
+    <a href="cultuur.html">Cultuur</a>
+    <a href="info.html">Info</a>
+    <a href="index.html">Home</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="background-image: url('images/contact-banner.jpg');">
+  <div class="overlay"></div>
+  <div class="hero-content">
+    <h1>Contact</h1>
+    <p>Neem contact op voor jouw reis naar Kroatië.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2>Stuur ons een bericht</h2>
+  <p class="intro">Heb je vragen of wil je een reis boeken? We helpen je graag verder en antwoorden binnen 24 uur.</p>
+
+  <div class="contact-wrapper">
+
+    <!-- FORMULIER -->
+    <div class="form-box">
+      <div class="form-group">
+        <label for="naam">Naam</label>
+        <input type="text" id="naam" placeholder="Jouw naam">
+      </div>
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="jouw@email.be">
+      </div>
+      <div class="form-group">
+        <label for="bericht">Bericht</label>
+        <textarea id="bericht" rows="6" placeholder="Schrijf hier je bericht..."></textarea>
+      </div>
+      <button class="btn" onclick="verstuur()">Verstuur bericht</button>
+      <p class="success-msg" id="successMsg">✓ Je bericht is verzonden! We nemen snel contact op.</p>
+    </div>
+
+    <!-- GEGEVENS -->
+    <div class="info-box">
+      <div class="info-item">
+        <span class="info-label">E-mail</span>
+        <span>info@reismagazinedelrue.be</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Telefoon</span>
+        <span>+32 9 123 45 67</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Adres</span>
+        <span>Terluchtestraat 27, 8020 Ruddervoorde</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Bereikbare uren</span>
+        <span>Ma–Vr: 9:00 – 17:00</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Reismagazine Delrue. Alle rechten voorbehouden.</p>
+</footer>
+
+<script>
+function verstuur() {
+  const naam = document.getElementById('naam').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const bericht = document.getElementById('bericht').value.trim();
+
+  if (naam && email && bericht) {
+    document.getElementById('successMsg').style.display = 'block';
+    document.getElementById('naam').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('bericht').value = '';
+  } else {
+    alert('Vul alle velden in voor je verstuurt.');
+  }
+}
+</script>
+
+</body>
+</html>
